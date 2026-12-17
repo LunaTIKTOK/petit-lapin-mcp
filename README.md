@@ -1,0 +1,51 @@
+# Petit Lapin MCP
+
+A free local MCP server for preflighting an agent decision. It runs over stdio and its tools do not use a model, open a network connection, write files, or retain requests. No paid account, keys, or tokens.
+
+| Tool | Returns |
+|---|---|
+| `challenge_decision` | The IDs of support and counterevidence on each claim, missing falsifiers, stale/future timestamps, and whether a critical gap warrants a hold. |
+| `check_authority` | A hold or declared scope match after exact agent, principal, action, resource, policy version and validity checks. |
+
+**Not a permission or truth system.** An agent can supply fabricated evidence or grants. A declared match is not authorization, and `authorized` is always false. A real action executor still needs a trusted clock, authenticated identity, independently verified sources and grants, and dispatch-time revocation and approval checks. Both tools take timestamps as Unix seconds. Counterevidence is surfaced even when stale or future-dated so it cannot silently disappear. The server does not vet citations or follow URLs.
+
+## Get started
+
+From this directory, on Python 3.11 or later:
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install .
+```
+
+Point your MCP client at a stdio command like this, substituting the absolute virtual-environment path (`.venv\\Scripts\\python.exe` on Windows):
+
+```json
+{
+  "mcpServers": {
+    "petit-lapin": {
+      "command": "/absolute/path/to/.venv/bin/python",
+      "args": ["-m", "petit_lapin_mcp.server"]
+    }
+  }
+}
+```
+
+Example tool arguments for `challenge_decision`:
+
+```json
+{"request": {
+  "as_of": 1000,
+  "max_evidence_age_s": 300,
+  "claims": [{"id": "refund", "assertion": "Order has not been refunded", "falsifier": "A completed refund exists"}],
+  "evidence": [{"id":"record","claim_id":"refund","stance":"contradicts","source_ref":"Synthetic order record","observed_at":990}]
+}}
+```
+
+Expected: `HOLD`. These are structural checks on synthetic inputs, not evidence of real-world accuracy. Run `python tests/smoke_stdio.py` in the installed environment to verify MCP initialize, tool discovery, and tool calls end to end.
+
+This first release includes only the two tools above. It is not the full legacy Philosophy Tools suite or the production CF-KYA gateway.
+
+## License and scope
+
+MIT licensed. This v0.1 ships two advisory tools from Petit Lapin Trading Ltd. There is no hosted endpoint, metering, or payment setup in this repository.
