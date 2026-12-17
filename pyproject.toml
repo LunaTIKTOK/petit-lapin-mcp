@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petit-lapin-mcp"
+version = "0.1.0"
+description = "Local MCP tools for reviewing declared evidence and agent authority"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.29.0", "pydantic>=2.11,<3"]
+
+[project.scripts]
+petit-lapin-mcp = "petit_lapin_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
