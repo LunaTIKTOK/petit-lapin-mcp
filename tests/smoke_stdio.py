@@ -18,7 +18,12 @@ async def main():
             assert init.serverInfo.name == "Petit Lapin"
             tools = (await session.list_tools()).tools
             assert {t.name for t in tools} == {"challenge_decision", "check_authority"}
-            assert all(t.annotations.readOnlyHint for t in tools)
+            for tool in tools:
+                annotations = tool.annotations
+                assert annotations.readOnlyHint is True
+                assert annotations.destructiveHint is False
+                assert annotations.idempotentHint is True
+                assert annotations.openWorldHint is False
 
             async def call(name, request, want_error=False):
                 res = await session.call_tool(name, {"request": request})
@@ -26,6 +31,7 @@ async def main():
                 if want_error:
                     return
                 assert res.structuredContent["authorized"] is False, res
+                assert res.structuredContent["basis"] == "caller_declarations_only", res
                 return res.structuredContent
 
             c = {
@@ -49,6 +55,16 @@ async def main():
             assert (await call("challenge_decision", req))[
                 "verdict"
             ] == "NO_DECLARED_CRITICAL_GAP"
+            for age in (0, 10, 11):
+                result = await call(
+                    "challenge_decision",
+                    req | {"evidence": [e | {"observed_at": req["as_of"] - age}]},
+                )
+                fresh = age <= req["max_evidence_age_s"]
+                expected_verdict = "NO_DECLARED_CRITICAL_GAP" if fresh else "HOLD"
+                expected_stale = [] if fresh else ["record"]
+                assert result["verdict"] == expected_verdict
+                assert result["findings"][0]["stale_evidence_ids"] == expected_stale
             req["evidence"].append(
                 e | {"id": "contra", "stance": "contradicts", "observed_at": 20}
             )
@@ -102,6 +118,10 @@ async def main():
             assert (await call("check_authority", auth))[
                 "verdict"
             ] == "DECLARED_SCOPE_MATCH"
+            for at in (90, 109):
+                assert (await call("check_authority", auth | {"as_of": at}))[
+                    "verdict"
+                ] == "DECLARED_SCOPE_MATCH"
             for field in scope:
                 changed = auth | {"requested": scope | {field: "other"}}
                 assert (await call("check_authority", changed))["reasons"] == [
@@ -129,8 +149,8 @@ async def main():
             await call(
                 "check_authority", auth | {"grant": grant | {"bogus": True}}, True
             )
-            print("PASS: MCP initialize, discovery and 23 structured tool calls")
+            print("PASS: MCP initialize, discovery and 28 tool calls")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(asyncio.wait_for(main(), timeout=30))
