@@ -9,6 +9,10 @@ A free local MCP server for preflighting an agent decision. It runs over stdio a
 
 **Not a permission or truth system.** An agent can supply fabricated evidence or grants. A declared match is not authorization, and `authorized` is always false. A real action executor still needs a trusted clock, authenticated identity, independently verified sources and grants, and dispatch-time revocation and approval checks. Both tools take timestamps as Unix seconds. Counterevidence is surfaced even when stale or future-dated so it cannot silently disappear. The server does not vet citations or follow URLs.
 
+## Security research
+
+**[MCP Manifest Lock](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/manifest-lock-pilot/experiments/manifest-lock)** — An experimental client-side tool-definition drift check. A renamed schema, annotation or deployment identity cannot silently retain a prior review. 16 local tests passed. It is a standalone pilot; it does not grant authority or invoke tools.
+
 ## Get started
 
 From this directory, on Python 3.11 or later:
