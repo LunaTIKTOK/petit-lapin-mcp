@@ -17,6 +17,8 @@ A free local MCP server for preflighting an agent decision. It runs over stdio a
 
 **[CrewAI evidence preflight](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/crewai-evidence-preflight-pilot/experiments/crewai-evidence-preflight)** — Actual CrewAI 1.15.54 tool dispatch, application-owned evidence and scope refreshed at each call, synthetic draft-only behavior. 29 offline tests passed. This is advisory integration, not production authorization.
 
+**[LangChain approval-resume evidence preflight](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/langchain-evidence-preflight-pilot/experiments/langchain-evidence-preflight)** — Actual LangChain 1.7.1 human-review interrupt/resume and tool middleware. Native approval alone does not recheck changed evidence; the synthetic preflight holds revoked or missing declarations. 9 unittest methods and 65 subtests passed offline. No real authorization or execution claim.
+
 ## Get started
 
 From this directory, on Python 3.11 or later:
