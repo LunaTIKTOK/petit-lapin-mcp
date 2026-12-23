@@ -19,6 +19,8 @@ A free local MCP server for preflighting an agent decision. It runs over stdio a
 
 **[LangChain approval-resume evidence preflight](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/langchain-evidence-preflight-pilot/experiments/langchain-evidence-preflight)** — Actual LangChain 1.7.1 human-review interrupt/resume and tool middleware. Native approval alone does not recheck changed evidence; the synthetic preflight holds revoked or missing declarations. 9 unittest methods and 65 subtests passed offline. No real authorization or execution claim.
 
+**[Pydantic AI exact approval binding](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/pydantic-approval-binding-pilot/experiments/pydantic-approval-binding)** — Actual Pydantic AI 2.84.0 deferred approval and argument override. A separate synthetic app review binds exact draft and declaration revision; atomic SQLite effect and receipt resist duplicate replays. 26 offline unittest methods passed. Local fixture only, not production authorization or external settlement.
+
 ## Get started
 
 From this directory, on Python 3.11 or later:
