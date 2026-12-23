@@ -13,6 +13,10 @@ A free local MCP server for preflighting an agent decision. It runs over stdio a
 
 **[MCP Manifest Lock](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/manifest-lock-pilot/experiments/manifest-lock)** — An experimental client-side tool-definition drift check. A renamed schema, annotation or deployment identity cannot silently retain a prior review. 16 local tests passed. It is a standalone pilot; it does not grant authority or invoke tools.
 
+## Framework integrations
+
+**[CrewAI evidence preflight](https://github.com/LunaTIKTOK/petit-lapin-mcp/tree/crewai-evidence-preflight-pilot/experiments/crewai-evidence-preflight)** — Actual CrewAI 1.15.54 tool dispatch, application-owned evidence and scope refreshed at each call, synthetic draft-only behavior. 29 offline tests passed. This is advisory integration, not production authorization.
+
 ## Get started
 
 From this directory, on Python 3.11 or later:
